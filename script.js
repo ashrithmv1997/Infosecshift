@@ -3467,14 +3467,14 @@ function buildAssistant(){
 
             div.innerHTML = `
 
-                const img = document.createElement("img");
-img.src = photo;
-img.alt = employee;
-
-img.onerror = function () {
-    this.onerror = null;
-    this.src = `https://ui-avatars.com/api/?background=00d9ff&color=fff&name=$DIL2`;
-};
+                <img
+                    src="${photo}"
+                    alt="${employee}"
+                    onerror="
+                        this.onerror=null;
+                        this.src='https://ui-avatars.com/api/?background=00d9ff&color=fff&name=${encodeURIComponent(employee)}'
+                    "
+                >
 
                 <div>
 
