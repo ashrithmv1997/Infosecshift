@@ -221,6 +221,9 @@ const PHOTO_MAP = {
     "MILAN":
     "milan.jpg",
 
+    "EVAN":
+    "evan.jpg",
+
 
     // SOC
     // Add their photos later if you want.
@@ -250,7 +253,8 @@ const CONTACTS = {
         "MANU": "919113843240",
         "HARI": "919847009362",
         "JESTIN": "9497880935",
-        "MILAN": "7994555411"
+        "MILAN": "7994555411",
+        "EVAN": "7012431850"
     },
 
     SOC: {
@@ -1027,7 +1031,8 @@ function processMonthRoster(
     String(headers[2]).trim(),
     String(headers[3]).trim(),
     String(headers[4]).trim(),
-    String(headers[5]).trim()
+    String(headers[5]).trim(),
+    String(headers[6]).trim()
 
 ];
 
@@ -2166,7 +2171,10 @@ function createStaffCard(
             "9497880935",
 
             "MILAN":
-            "7994555411"
+            "7994555411",
+
+            "EVAN":
+            "7012431850",
 
         },
 
