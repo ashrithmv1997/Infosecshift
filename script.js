@@ -2173,7 +2173,7 @@ function createStaffCard(
             "MILAN":
             "7994555411",
 
-            "EVAN"
+            "EVAN":
             "7012431850"
 
         },
