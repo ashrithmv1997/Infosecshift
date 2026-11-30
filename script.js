@@ -2831,154 +2831,53 @@ function buildCalendar(){
 // SELECTED DATE ROSTER
 // ==========================================================
 
-function showRosterForDate(
-    dateKey
-){
 
-    if(!selectedDayRoster){
+function showRosterForDate(dateKey) {
+    if (!selectedDayRoster) return;
 
+    const roster = monthRoster[dateKey];
+
+    if (!roster) {
+        selectedDayRoster.innerHTML = "No roster found";
         return;
     }
 
+    const shifts = {
+        S1: [],
+        S2: [],
+        S3: [],
+        S4: [],
+        OFF: []
+    };
 
-    const roster =
-    monthRoster[
-        dateKey
-    ];
+    Object.entries(roster).forEach(([name, shift]) => {
+        const normalizedShift = String(shift).trim().toUpperCase();
 
-
-    if(!roster){
-
-        selectedDayRoster.innerHTML =
-        "No roster found";
-
-        return;
-    }
-
-
-    const s1 = [];
-
-    const s2 = [];
-
-    const s3 = [];
-
-    const off = [];
-
-
-    Object.entries(
-        roster
-    )
-
-    .forEach(
-
-        (
-            [
-                name,
-                shift
-            ]
-        ) => {
-
-            if(
-                shift === "S1"
-            ){
-
-                s1.push(
-                    name
-                );
-            }
-
-
-            else if(
-                shift === "S2"
-            ){
-
-                s2.push(
-                    name
-                );
-            }
-
-
-            else if(
-                shift === "S3"
-            ){
-
-                s3.push(
-                    name
-                );
-            }
-
-
-            else{
-
-                off.push(
-                    name
-                );
-            }
+        if (shifts[normalizedShift]) {
+            shifts[normalizedShift].push(name);
+        } else {
+            shifts.OFF.push(name);
         }
-    );
+    });
 
-
-    const date =
-    new Date(
-        dateKey +
-        "T12:00:00"
-    );
-
+    const date = new Date(dateKey + "T12:00:00");
 
     selectedDayRoster.innerHTML = `
-
         <h3>
-
-            ${date.toLocaleDateString(
-
-                "en-GB",
-
-                {
-
-                    weekday:
-                    "long",
-
-                    day:
-                    "numeric",
-
-                    month:
-                    "long"
-                }
-            )}
-
+            ${date.toLocaleDateString("en-GB", {
+                weekday: "long",
+                day: "numeric",
+                month: "long"
+            })}
         </h3>
 
-        <br>
-
-        <b>S1</b>
-
-        <br>
-
-        ${s1.join(", ") || "-"}
-
-        <br><br>
-
-        <b>S2</b>
-
-        <br>
-
-        ${s2.join(", ") || "-"}
-
-        <br><br>
-
-        <b>S3</b>
-
-        <br>
-
-        ${s3.join(", ") || "-"}
-
-        <br><br>
-
-        <b>OFF</b>
-
-        <br>
-
-        ${off.join(", ") || "-"}
+        ${["S1", "S2", "S3", "S4", "OFF"].map(shift => `
+            <div>
+                <b>${shift}</b><br>
+                ${shifts[shift].join(", ") || "-"}
+            </div>
+            <br>
+        `).join("")}
     `;
 }
 
