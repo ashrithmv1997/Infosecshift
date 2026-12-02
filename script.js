@@ -1022,19 +1022,27 @@ function processMonthRoster(
     rows[1];
 
 
-    // Automatically detect all employee columns
-    // First column is Day/Date
+// Automatically detect employee names
+// Stop when the first blank column is found
 
-    employeeNames = [
+employeeNames = [];
 
-    String(headers[1]).trim(),
-    String(headers[2]).trim(),
-    String(headers[3]).trim(),
-    String(headers[4]).trim(),
-    String(headers[5]).trim(),
-    String(headers[6]).trim()
+for (let col = 1; col < headers.length; col++) {
+    const name = headers[col];
 
-];
+    if (
+        name === undefined ||
+        name === null ||
+        String(name).trim() === ""
+    ) {
+        break;
+    }
+
+    employeeNames.push(
+        String(name).trim().toUpperCase()
+    );
+}
+
 
     // Data starts from row 3
 
